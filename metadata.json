@@ -1,0 +1,5 @@
+{
+  "name": "AscentControl Sandbox",
+  "description": "A behavioral control system focusing on Cushion Days, built as an offline mock sandbox for UX testing.",
+  "requestFramePermissions": []
+}
