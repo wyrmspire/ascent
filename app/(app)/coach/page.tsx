@@ -3,7 +3,7 @@
 import { useAppStore } from '@/lib/store';
 import { motion, AnimatePresence } from 'motion/react';
 import { Send, Settings2, Loader2 } from 'lucide-react';
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { TutorialPopup } from '@/components/TutorialPopup';
 import { useToast } from '@/components/Toast';
@@ -25,7 +25,7 @@ const QUICK_PROMPTS = [
   'What bills are coming up?',
 ] as const;
 
-export default function CoachPage() {
+function CoachContent() {
   const state = useAppStore();
   const { coachMemory, setTone, tutorials, markTutorialSeen, profile } = state;
   const { addToast } = useToast();
@@ -314,5 +314,17 @@ export default function CoachPage() {
         onDoNotShowAgain={handleCloseTutorial}
       />
     </div>
+  );
+}
+
+export default function CoachPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex flex-col h-full bg-slate-50 items-center justify-center">
+        <Loader2 className="animate-spin text-slate-400" size={32} />
+      </div>
+    }>
+      <CoachContent />
+    </Suspense>
   );
 }
